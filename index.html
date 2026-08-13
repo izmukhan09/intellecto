@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intellecto — Білім Орталығы / Образовательный Центр</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --indigo: #200A5E;
+      --indigo-mid: #2e0f82;
+      --butter: #FFE566;
+      --butter-dark: #f0d43a;
+    }
+    * { font-family: 'Nunito', sans-serif; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #fff; color: #1a1a2e; overflow-x: hidden; }
+
+    /* NAV */
+    .nav-link { color: #fff; font-weight: 600; transition: color .2s; position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:var(--butter); transition:width .3s; }
+    .nav-link:hover::after { width:100%; }
+    .nav-link:hover { color: var(--butter); }
+
+    .lang-btn { border: 2px solid rgba(255,255,255,.4); color:#fff; font-weight:700; border-radius:8px; padding:4px 14px; cursor:pointer; transition: all .2s; font-size:13px; background:transparent; }
+    .lang-btn.active { background: var(--butter); color: var(--indigo); border-color: var(--butter); }
+    .lang-btn:hover:not(.active) { border-color:#fff; background:rgba(255,255,255,.1); }
+
+    .cta-btn { background: var(--butter); color: var(--indigo); font-weight:800; border-radius:14px; padding:12px 28px; display:inline-block; transition: all .25s; text-decoration:none; border:none; cursor:pointer; }
+    .cta-btn:hover { background: var(--butter-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,229,102,.5); }
+    .cta-btn-outline { background:transparent; border:2px solid var(--butter); color:var(--butter); font-weight:800; border-radius:14px; padding:11px 26px; display:inline-block; transition:all .25s; text-decoration:none; cursor:pointer; }
+    .cta-btn-outline:hover { background:var(--butter); color:var(--indigo); transform:translateY(-2px); }
+
+    /* HERO */
+    .hero-bg { background: var(--indigo); position:relative; overflow:hidden; }
+    .hero-bg::before { content:''; position:absolute; top:-120px; right:-100px; width:500px; height:500px; background:rgba(255,229,102,.08); border-radius:50%; }
+    .hero-bg::after { content:''; position:absolute; bottom:-80px; left:-60px; width:350px; height:350px; background:rgba(255,229,102,.05); border-radius:50%; }
+    .hero-badge { display:inline-block; background:rgba(255,229,102,.18); border:1px solid rgba(255,229,102,.4); color:var(--butter); border-radius:999px; padding:6px 18px; font-size:13px; font-weight:700; letter-spacing:.5px; margin-bottom:22px; }
+
+    /* CARDS */
+    .benefit-card { background:#fff; border-radius:20px; padding:28px 24px; box-shadow:0 4px 24px rgba(32,10,94,.08); transition:all .3s; border:2px solid transparent; }
+    .benefit-card:hover { border-color:var(--butter); transform:translateY(-4px); box-shadow:0 12px 32px rgba(32,10,94,.14); }
+    .benefit-icon { width:56px; height:56px; background:var(--indigo); border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+
+    /* COURSE TABS */
+    .child-tab { border: 2px solid #e0e0f0; border-radius:12px; padding:10px 20px; font-weight:700; cursor:pointer; transition:all .2s; background:#fff; color:#555; font-size:14px; }
+    .child-tab.active { background:var(--indigo); color:#fff; border-color:var(--indigo); }
+    .child-tab:hover:not(.active) { border-color:var(--indigo); color:var(--indigo); }
+
+    .course-card { background:#fff; border-radius:22px; padding:28px 24px; box-shadow:0 4px 20px rgba(32,10,94,.08); border:2px solid transparent; transition:all .3s; position:relative; overflow:hidden; }
+    .course-card::before { content:''; position:absolute; top:0; left:0; width:100%; height:4px; background:var(--butter); }
+    .course-card:hover { border-color:var(--indigo); transform:translateY(-4px); box-shadow:0 12px 36px rgba(32,10,94,.16); }
+    .price-tag { font-size:28px; font-weight:900; color:var(--indigo); transition:all .3s; }
+    .price-tag span { font-size:14px; font-weight:600; color:#888; }
+
+    /* ABOUT */
+    .about-stat { text-align:center; padding:20px; }
+    .about-stat .num { font-size:38px; font-weight:900; color:var(--indigo); line-height:1; }
+    .about-stat .label { font-size:13px; color:#666; font-weight:600; margin-top:4px; }
+
+    /* TEACHERS */
+    .teacher-card { background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 4px 20px rgba(32,10,94,.08); transition:all .3s; }
+    .teacher-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(32,10,94,.16); }
+    .teacher-img { width:100%; height:220px; object-fit:cover; object-position:top center; }
+
+    /* REVIEWS */
+    .review-card { background:#fff; border-radius:20px; padding:28px 24px; box-shadow:0 4px 20px rgba(32,10,94,.07); border-left:4px solid var(--butter); }
+    .star { color:#FFE566; font-size:18px; }
+
+    /* FOOTER */
+    .footer-bg { background:var(--indigo); }
+
+    /* HAMBURGER */
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:#fff; border-radius:2px; transition:all .3s; }
+    @media(max-width:768px) {
+      .hamburger { display:flex; }
+      .desktop-nav { display:none!important; }
+      .mobile-menu { display:none; position:absolute; top:72px; left:0; right:0; background:var(--indigo); padding:20px 24px; flex-direction:column; gap:12px; z-index:100; border-top:1px solid rgba(255,255,255,.1); }
+      .mobile-menu.open { display:flex; }
+      .mobile-menu .nav-link { font-size:16px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+    }
+    @media(max-width:480px) {
+      .price-tag { font-size:22px; }
+      .hero-badge { font-size:11px; }
+    }
+
+    /* SECTION TITLE */
+    .section-title { font-size:clamp(26px, 5vw, 40px); font-weight:900; color:var(--indigo); line-height:1.2; }
+    .section-subtitle { color:#666; font-size:16px; font-weight:500; margin-top:10px; }
+    .pill { display:inline-block; background:rgba(32,10,94,.08); color:var(--indigo); border-radius:999px; padding:5px 16px; font-size:12px; font-weight:700; letter-spacing:.5px; margin-bottom:14px; }
+
+    /* WA FLOAT */
+    .wa-float { position:fixed; bottom:24px; right:24px; z-index:999; background:#25D366; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 16px rgba(37,211,102,.5); transition:all .3s; }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 8px 24px rgba(37,211,102,.6); }
+
+    /* MAP */
+    .map-container { border-radius:20px; overflow:hidden; }
+    iframe { border:none; }
+
+    /* animate */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp .7s ease forwards; }
+    .fade-up-2 { animation: fadeUp .7s .15s ease both; }
+    .fade-up-3 { animation: fadeUp .7s .3s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/+77755184955" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.1 1.51 5.833L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.37l-.36-.213-3.721.976.993-3.632-.233-.374A9.818 9.818 0 012.182 12c0-5.417 4.401-9.818 9.818-9.818 5.418 0 9.818 4.401 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+</a>
+
+<!-- HEADER -->
+<header style="background:var(--indigo);" class="sticky top-0 z-50 shadow-lg">
+  <div class="max-w-6xl mx-auto px-5 py-4 flex flex-row items-center justify-between gap-4 relative">
+    <!-- Logo -->
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <div style="background:var(--butter);border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;">
+        <span style="color:var(--indigo);font-weight:900;font-size:18px;">I</span>
+      </div>
+      <span style="color:#fff;font-weight:900;font-size:22px;letter-spacing:-0.5px;">Intellecto</span>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="desktop-nav hidden md:flex items-center gap-6 flex-shrink-0">
+      <a href="#courses" class="nav-link" data-kaz="Курстар" data-rus="Курсы">Курсы</a>
+      <a href="#about" class="nav-link" data-kaz="Біз туралы" data-rus="О нас">О нас</a>
+      <a href="#teachers" class="nav-link" data-kaz="Мұғалімдер" data-rus="Педагоги">Педагоги</a>
+      <a href="#reviews" class="nav-link" data-kaz="Пікірлер" data-rus="Отзывы">Отзывы</a>
+      <a href="#contact" class="nav-link" data-kaz="Байланыс" data-rus="Контакты">Контакты</a>
+    </nav>
+
+    <!-- Right side -->
+    <div class="hidden md:flex flex-row items-center gap-3 flex-shrink-0">
+      <div class="flex gap-1">
+        <button class="lang-btn active" id="kazBtn" onclick="setLang('kaz')">KAZ</button>
+        <button class="lang-btn" id="rusBtn" onclick="setLang('rus')">RUS</button>
+      </div>
+      <a href="tel:+77778889999" style="color:var(--butter);font-weight:700;font-size:14px;">+7 777 888 99 99</a>
+      <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="padding:10px 20px;font-size:14px;" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="flex items-center gap-3 md:hidden">
+      <div class="flex gap-1">
+        <button class="lang-btn active" style="padding:3px 10px;font-size:12px;" id="kazBtnM" onclick="setLang('kaz')">KAZ</button>
+        <button class="lang-btn" style="padding:3px 10px;font-size:12px;" id="rusBtnM" onclick="setLang('rus')">RUS</button>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#courses" class="nav-link" onclick="toggleMenu()" data-kaz="Курстар" data-rus="Курсы">Курсы</a>
+      <a href="#about" class="nav-link" onclick="toggleMenu()" data-kaz="Біз туралы" data-rus="О нас">О нас</a>
+      <a href="#teachers" class="nav-link" onclick="toggleMenu()" data-kaz="Мұғалімдер" data-rus="Педагоги">Педагоги</a>
+      <a href="#reviews" class="nav-link" onclick="toggleMenu()" data-kaz="Пікірлер" data-rus="Отзывы">Отзывы</a>
+      <a href="#contact" class="nav-link" onclick="toggleMenu()" data-kaz="Байланыс" data-rus="Контакты">Контакты</a>
+      <a href="tel:+77778889999" style="color:var(--butter);font-weight:700;">+7 777 888 99 99</a>
+      <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn text-center mt-2" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-bg py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center gap-12">
+    <div class="flex-1 text-center md:text-left fade-up">
+      <div class="hero-badge" data-kaz="🌟 Ақтаудың #1 білім орталығы" data-rus="🌟 Образовательный центр №1 в Актау">🌟 Образовательный центр №1 в Актау</div>
+      <h1 style="color:#fff;font-size:clamp(30px,6vw,58px);font-weight:900;line-height:1.15;margin-bottom:20px;" data-kaz="Балаңыздың болашағын бүгіннен бастаңыз!" data-rus="Начните будущее вашего ребёнка уже сегодня!">Начните будущее вашего ребёнка уже сегодня!</h1>
+      <p style="color:rgba(255,255,255,.8);font-size:clamp(15px,2.5vw,18px);line-height:1.7;margin-bottom:32px;" data-kaz="Intellecto — бұл жоғары білікті мұғалімдер, заманауи оқыту әдістері және кепілді нәтижелер. Балаңыздың потенциалын ашайық!" data-rus="Intellecto — это высококвалифицированные педагоги, современные методики обучения и гарантированные результаты. Раскроем потенциал вашего ребёнка!">Intellecto — это высококвалифицированные педагоги, современные методики обучения и гарантированные результаты. Раскроем потенциал вашего ребёнка!</p>
+      <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="font-size:16px;padding:14px 32px;" data-kaz="WhatsApp-қа жазу" data-rus="Написать в WhatsApp">Написать в WhatsApp</a>
+        <a href="#courses" class="cta-btn-outline" style="font-size:16px;padding:12px 30px;" data-kaz="Курстарды қарау" data-rus="Посмотреть курсы">Посмотреть курсы</a>
+      </div>
+    </div>
+    <div class="flex-1 flex justify-center fade-up-2">
+      <div style="background:rgba(255,255,255,.07);border-radius:28px;padding:32px;border:2px solid rgba(255,229,102,.25);max-width:380px;width:100%;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+          <div style="background:rgba(255,229,102,.15);border:1px solid rgba(255,229,102,.3);border-radius:14px;padding:16px 18px;text-align:center;flex:1;min-width:110px;">
+            <div style="font-size:30px;font-weight:900;color:var(--butter);">500+</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:600;" data-kaz="Оқушылар" data-rus="Учеников">Учеников</div>
+          </div>
+          <div style="background:rgba(255,229,102,.15);border:1px solid rgba(255,229,102,.3);border-radius:14px;padding:16px 18px;text-align:center;flex:1;min-width:110px;">
+            <div style="font-size:30px;font-weight:900;color:var(--butter);">6</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:600;" data-kaz="Бағыттар" data-rus="Направлений">Направлений</div>
+          </div>
+          <div style="background:rgba(255,229,102,.15);border:1px solid rgba(255,229,102,.3);border-radius:14px;padding:16px 18px;text-align:center;flex:1;min-width:110px;">
+            <div style="font-size:30px;font-weight:900;color:var(--butter);">95%</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:600;" data-kaz="Нәтиже" data-rus="Результат">Результат</div>
+          </div>
+          <div style="background:rgba(255,229,102,.15);border:1px solid rgba(255,229,102,.3);border-radius:14px;padding:16px 18px;text-align:center;flex:1;min-width:110px;">
+            <div style="font-size:30px;font-weight:900;color:var(--butter);">5★</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:600;" data-kaz="Бағалау" data-rus="Рейтинг">Рейтинг</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about-why" class="py-20" style="background:#f8f7ff;">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <div class="pill" data-kaz="Біздің артықшылықтарымыз" data-rus="Наши преимущества">Наши преимущества</div>
+      <h2 class="section-title" data-kaz="Неге Intellecto таңдайды?" data-rus="Почему выбирают Intellecto?">Почему выбирают Intellecto?</h2>
+      <p class="section-subtitle" data-kaz="Біз балалардың табысты болашағы үшін күш саламыз" data-rus="Мы вкладываем силы в успешное будущее ваших детей">Мы вкладываем силы в успешное будущее ваших детей</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#FFE566" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3 style="font-weight:800;font-size:17px;color:var(--indigo);margin-bottom:8px;" data-kaz="Тәжірибелі мұғалімдер" data-rus="Опытные педагоги">Опытные педагоги</h3>
+        <p style="color:#666;font-size:14px;line-height:1.6;" data-kaz="Барлық мұғалімдеріміздің жоғары білімі бар және 5+ жыл тәжірибесі бар" data-rus="Все наши педагоги имеют высшее образование и опыт работы 5+ лет">Все наши педагоги имеют высшее образование и опыт работы 5+ лет</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#FFE566" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <h3 style="font-weight:800;font-size:17px;color:var(--indigo);margin-bottom:8px;" data-kaz="Жеке тәсіл" data-rus="Индивидуальный подход">Индивидуальный подход</h3>
+        <p style="color:#666;font-size:14px;line-height:1.6;" data-kaz="Әр бала үшін жеке оқу бағдарламасы жасалады" data-rus="Для каждого ребёнка составляется персональная программа обучения">Для каждого ребёнка составляется персональная программа обучения</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#FFE566" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <h3 style="font-weight:800;font-size:17px;color:var(--indigo);margin-bottom:8px;" data-kaz="Кепілді нәтиже" data-rus="Гарантированные результаты">Гарантированные результаты</h3>
+        <p style="color:#666;font-size:14px;line-height:1.6;" data-kaz="Оқушыларымыздың 95%-ы академиялық үлгерімін жақсартады" data-rus="95% наших учеников улучшают академическую успеваемость">95% наших учеников улучшают академическую успеваемость</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#FFE566" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 style="font-weight:800;font-size:17px;color:var(--indigo);margin-bottom:8px;" data-kaz="Заманауи әдістер" data-rus="Современные методики">Современные методики</h3>
+        <p style="color:#666;font-size:14px;line-height:1.6;" data-kaz="Интерактивті тақталар мен цифрлық ресурстар арқылы оқыту" data-rus="Обучение с интерактивными досками и цифровыми ресурсами">Обучение с интерактивными досками и цифровыми ресурсами</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="py-20" style="background:#fff;">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-10">
+      <div class="pill" data-kaz="Бағаларымыз" data-rus="Наши цены">Наши цены</div>
+      <h2 class="section-title" data-kaz="Курстар мен бағалар" data-rus="Курсы и стоимость">Курсы и стоимость</h2>
+      <p class="section-subtitle" data-kaz="Балалар санына байланысты арнайы жеңілдіктер" data-rus="Специальные скидки в зависимости от количества детей">Специальные скидки в зависимости от количества детей</p>
+    </div>
+
+    <!-- Child Tabs -->
+    <div class="flex flex-wrap gap-3 justify-center mb-10">
+      <button class="child-tab active" onclick="setChildTab(0, this)">
+        <span data-kaz="1 бала" data-rus="1 ребенок">1 ребенок</span>
+      </button>
+      <button class="child-tab" onclick="setChildTab(1, this)">
+        <span data-kaz="2 бала" data-rus="2 ребенка">2 ребенка</span>
+      </button>
+      <button class="child-tab" onclick="setChildTab(2, this)">
+        <span data-kaz="2+ бала" data-rus="2+ ребенка">2+ ребенка</span>
+      </button>
+    </div>
+
+    <!-- Course Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="courseGrid">
+
+      <div class="course-card">
+        <div style="font-size:26px;margin-bottom:8px;">📐</div>
+        <h3 style="font-weight:900;font-size:18px;color:var(--indigo);margin-bottom:4px;" data-kaz="Математика" data-rus="Математика">Математика</h3>
+        <p class="price-tag" id="price-0">35 000 <span>KZT / ай</span></p>
+        <p style="color:#888;font-size:13px;margin:10px 0 16px;line-height:1.5;" data-kaz="Аптасына 5 сабақ, 2 сағаттан" data-rus="5 раз в неделю, по 2 часа">5 раз в неделю, по 2 часа</p>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="width:100%;text-align:center;display:block;font-size:14px;padding:11px;" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+      </div>
+
+      <div class="course-card">
+        <div style="font-size:26px;margin-bottom:8px;">🎒</div>
+        <h3 style="font-weight:900;font-size:18px;color:var(--indigo);margin-bottom:4px;" data-kaz="МАД (Мектепке дайындық)" data-rus="МАД (Предшкольная подготовка)">МАД (Предшкольная подготовка)</h3>
+        <p class="price-tag" id="price-1">50 000 <span>KZT / ай</span></p>
+        <p style="color:#888;font-size:13px;margin:10px 0 16px;line-height:1.5;" data-kaz="Аптасына 5 сабақ, 2 сағаттан" data-rus="5 раз в неделю, по 2 часа">5 раз в неделю, по 2 часа</p>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="width:100%;text-align:center;display:block;font-size:14px;padding:11px;" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+      </div>
+
+      <div class="course-card">
+        <div style="font-size:26px;margin-bottom:8px;">🇬🇧</div>
+        <h3 style="font-weight:900;font-size:18px;color:var(--indigo);margin-bottom:4px;" data-kaz="Ағылшын тілі" data-rus="Английский язык">Английский язык</h3>
+        <p class="price-tag" id="price-2">35 000 <span>KZT / ай</span></p>
+        <p style="color:#888;font-size:13px;margin:10px 0 16px;line-height:1.5;" data-kaz="Аптасына 3 рет, 1.30 сағаттан" data-rus="3 раза в неделю, по 1.30 часа">3 раза в неделю, по 1.30 часа</p>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="width:100%;text-align:center;display:block;font-size:14px;padding:11px;" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+      </div>
+
+      <div class="course-card">
+        <div style="font-size:26px;margin-bottom:8px;">🇰🇿</div>
+        <h3 style="font-weight:900;font-size:18px;color:var(--indigo);margin-bottom:4px;" data-kaz="Қазақ тілі" data-rus="Казахский язык">Казахский язык</h3>
+        <p class="price-tag" id="price-3">25 000 <span>KZT / ай</span></p>
+        <p style="color:#888;font-size:13px;margin:10px 0 16px;line-height:1.5;" data-kaz="Аптасына 3 рет, 1.30 сағаттан" data-rus="3 раза в неделю, по 1.30 часа">3 раза в неделю, по 1.30 часа</p>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="width:100%;text-align:center;display:block;font-size:14px;padding:11px;" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+      </div>
+
+      <div class="course-card">
+        <div style="font-size:26px;margin-bottom:8px;">📝</div>
+        <h3 style="font-weight:900;font-size:18px;color:var(--indigo);margin-bottom:4px;" data-kaz="Орыс тілі" data-rus="Русский язык">Русский язык</h3>
+        <p class="price-tag" id="price-4">30 000 <span>KZT / ай</span></p>
+        <p style="color:#888;font-size:13px;margin:10px 0 16px;line-height:1.5;" data-kaz="Аптасына 5 рет, 1.30 сағаттан" data-rus="5 раз в неделю, по 1.30 часа">5 раз в неделю, по 1.30 часа</p>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="width:100%;text-align:center;display:block;font-size:14px;padding:11px;" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+      </div>
+
+      <div class="course-card" style="border:2px solid var(--butter);">
+        <div style="position:absolute;top:16px;right:16px;background:var(--butter);color:var(--indigo);font-size:11px;font-weight:800;border-radius:999px;padding:3px 12px;" data-kaz="Танымал" data-rus="Хит">Хит</div>
+        <div style="font-size:26px;margin-bottom:8px;">🏆</div>
+        <h3 style="font-weight:900;font-size:18px;color:var(--indigo);margin-bottom:4px;" data-kaz="НИШ / БИЛ дайындық" data-rus="Подготовка к НИШ / БИЛ">Подготовка к НИШ / БИЛ</h3>
+        <p class="price-tag" id="price-5">70 000 <span>KZT / ай</span></p>
+        <p style="color:#888;font-size:13px;margin:10px 0 16px;line-height:1.5;" data-kaz="Аптасына 5 рет, 2 сағаттан" data-rus="5 раз в неделю, по 2 часа">5 раз в неделю, по 2 часа</p>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="width:100%;text-align:center;display:block;font-size:14px;padding:11px;" data-kaz="Жазылу" data-rus="Записаться">Записаться</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20" style="background:var(--indigo);">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex flex-col md:flex-row items-center gap-14">
+      <div class="flex-1">
+        <div style="background:rgba(255,229,102,.15);border:1px solid rgba(255,229,102,.3);border-radius:999px;display:inline-block;padding:5px 16px;font-size:12px;font-weight:700;color:var(--butter);letter-spacing:.5px;margin-bottom:16px;" data-kaz="Біз туралы" data-rus="О нас">О нас</div>
+        <h2 style="color:#fff;font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.2;margin-bottom:20px;" data-kaz="Intellecto — білімнің жаңа стандарты" data-rus="Intellecto — новый стандарт образования">Intellecto — новый стандарт образования</h2>
+        <p style="color:rgba(255,255,255,.8);font-size:15px;line-height:1.8;margin-bottom:16px;" data-kaz="Intellecto білім орталығы Ақтауда балаларға сапалы білім беру миссиясымен ашылды. Біз әр баланың ерекше екенін түсінеміз және оның потенциалын максималды ашуға тырысамыз." data-rus="Образовательный центр Intellecto открыт в Актау с миссией дать детям качественное образование. Мы понимаем, что каждый ребёнок уникален, и стараемся максимально раскрыть его потенциал.">Образовательный центр Intellecto открыт в Актау с миссией дать детям качественное образование. Мы понимаем, что каждый ребёнок уникален, и стараемся максимально раскрыть его потенциал.</p>
+        <p style="color:rgba(255,255,255,.8);font-size:15px;line-height:1.8;margin-bottom:28px;" data-kaz="Заманауи оқыту технологиялары мен жылы, достық атмосфераны ұштастыра отырып, біз балаларға тек білім ғана емес, оқуға деген сүйіспеншілік береміз." data-rus="Сочетая современные технологии обучения и тёплую, дружественную атмосферу, мы даём детям не просто знания, а любовь к учёбе.">Сочетая современные технологии обучения и тёплую, дружественную атмосферу, мы даём детям не просто знания, а любовь к учёбе.</p>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="font-size:15px;" data-kaz="Бізбен байланысу" data-rus="Связаться с нами">Связаться с нами</a>
+      </div>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div class="about-stat" style="background:rgba(255,255,255,.08);border-radius:20px;">
+          <div class="num" style="color:var(--butter);">500+</div>
+          <div class="label" style="color:rgba(255,255,255,.7);" data-kaz="Бақытты оқушылар" data-rus="Довольных учеников">Довольных учеников</div>
+        </div>
+        <div class="about-stat" style="background:rgba(255,255,255,.08);border-radius:20px;">
+          <div class="num" style="color:var(--butter);">10+</div>
+          <div class="label" style="color:rgba(255,255,255,.7);" data-kaz="Педагогтар" data-rus="Педагогов">Педагогов</div>
+        </div>
+        <div class="about-stat" style="background:rgba(255,255,255,.08);border-radius:20px;">
+          <div class="num" style="color:var(--butter);">3+</div>
+          <div class="label" style="color:rgba(255,255,255,.7);" data-kaz="Жыл тәжірибе" data-rus="Лет работы">Лет работы</div>
+        </div>
+        <div class="about-stat" style="background:rgba(255,255,255,.08);border-radius:20px;">
+          <div class="num" style="color:var(--butter);">6</div>
+          <div class="label" style="color:rgba(255,255,255,.7);" data-kaz="Пән бағыты" data-rus="Направлений">Направлений</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers" class="py-20" style="background:#f8f7ff;">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <div class="pill" data-kaz="Команда" data-rus="Команда">Команда</div>
+      <h2 class="section-title" data-kaz="Біздің мұғалімдер" data-rus="Наши педагоги">Наши педагоги</h2>
+      <p class="section-subtitle" data-kaz="Тәжірибелі және жүректі ұстаздар командасы" data-rus="Команда опытных и преданных делу педагогов">Команда опытных и преданных делу педагогов</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="teacher-card">
+        <img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=400&h=220&fit=crop&crop=faces" alt="Teacher" class="teacher-img" />
+        <div style="padding:20px;">
+          <h4 style="font-weight:900;font-size:16px;color:var(--indigo);margin-bottom:4px;" data-kaz="Айгүл Сейткали" data-rus="Айгуль Сейткали">Айгуль Сейткали</h4>
+          <p style="color:var(--butter);font-weight:700;font-size:12px;background:var(--indigo);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:8px;" data-kaz="Математика" data-rus="Математика">Математика</p>
+          <p style="color:#666;font-size:13px;line-height:1.5;" data-kaz="ҚазМУ математика факультетінің түлегі, 8 жыл тәжірибесі бар" data-rus="Выпускница КазНУ, факультет математики. 8 лет педагогического опыта">Выпускница КазНУ, факультет математики. 8 лет педагогического опыта</p>
+        </div>
+      </div>
+
+      <div class="teacher-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=220&fit=crop&crop=faces" alt="Teacher" class="teacher-img" />
+        <div style="padding:20px;">
+          <h4 style="font-weight:900;font-size:16px;color:var(--indigo);margin-bottom:4px;" data-kaz="Дана Жақсыбекова" data-rus="Дана Жаксыбекова">Дана Жаксыбекова</h4>
+          <p style="color:var(--butter);font-weight:700;font-size:12px;background:var(--indigo);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:8px;" data-kaz="Ағылшын тілі" data-rus="Английский язык">Английский язык</p>
+          <p style="color:#666;font-size:13px;line-height:1.5;" data-kaz="CELTA сертификаты, Ұлыбританияда тағылымдамасынан өткен, 6 жыл тәжірибесі бар" data-rus="Сертификат CELTA, стажировка в Великобритании. 6 лет опыта преподавания">Сертификат CELTA, стажировка в Великобритании. 6 лет опыта преподавания</p>
+        </div>
+      </div>
+
+      <div class="teacher-card">
+        <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=400&h=220&fit=crop&crop=faces" alt="Teacher" class="teacher-img" />
+        <div style="padding:20px;">
+          <h4 style="font-weight:900;font-size:16px;color:var(--indigo);margin-bottom:4px;" data-kaz="Бекзат Нұрланов" data-rus="Бекзат Нурланов">Бекзат Нурланов</h4>
+          <p style="color:var(--butter);font-weight:700;font-size:12px;background:var(--indigo);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:8px;" data-kaz="НИШ / БИЛ дайындық" data-rus="НИШ / БИЛ подготовка">НИШ / БИЛ подготовка</p>
+          <p style="color:#666;font-size:13px;line-height:1.5;" data-kaz="НИШ түлегі. НИШ/БИЛ-ге дайындаудың 5 жылдық тәжірибесі бар" data-rus="Выпускник НИШ. 5 лет опыта подготовки учеников к поступлению в НИШ/БИЛ">Выпускник НИШ. 5 лет опыта подготовки учеников к поступлению в НИШ/БИЛ</p>
+        </div>
+      </div>
+
+      <div class="teacher-card">
+        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&h=220&fit=crop&crop=faces" alt="Teacher" class="teacher-img" />
+        <div style="padding:20px;">
+          <h4 style="font-weight:900;font-size:16px;color:var(--indigo);margin-bottom:4px;" data-kaz="Мадина Ахметова" data-rus="Мадина Ахметова">Мадина Ахметова</h4>
+          <p style="color:var(--butter);font-weight:700;font-size:12px;background:var(--indigo);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:8px;" data-kaz="МАД / Қазақ тілі" data-rus="МАД / Казахский язык">МАД / Казахский язык</p>
+          <p style="color:#666;font-size:13px;line-height:1.5;" data-kaz="Педагогика факультетінің түлегі, балалармен жұмыстың 7 жыл тәжірибесі бар" data-rus="Факультет педагогики и психологии. 7 лет работы с детьми дошкольного возраста">Факультет педагогики и психологии. 7 лет работы с детьми дошкольного возраста</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="py-20" style="background:#fff;">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <div class="pill" data-kaz="Пікірлер" data-rus="Отзывы">Отзывы</div>
+      <h2 class="section-title" data-kaz="Ата-аналар мен оқушылар не айтады?" data-rus="Что говорят родители и ученики?">Что говорят родители и ученики?</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-10"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p style="color:#444;font-size:14px;line-height:1.7;margin-bottom:16px;" data-kaz="Қызым математикадан қорқатын, ал қазір сүйікті пәні — математика! Мұғалімдер өте шыдамды және білікті. Intellecto-ға алғыс айтамыз!" data-rus="Дочь боялась математики, а теперь это её любимый предмет! Учителя очень терпеливы и профессиональны. Огромное спасибо Intellecto!">Дочь боялась математики, а теперь это её любимый предмет! Учителя очень терпеливы и профессиональны. Огромное спасибо Intellecto!</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;background:var(--indigo);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">Г</div>
+          <div>
+            <div style="font-weight:800;font-size:14px;color:var(--indigo);" data-kaz="Гүлнәр Сарсенова" data-rus="Гульнар Сарсенова">Гульнар Сарсенова</div>
+            <div style="font-size:12px;color:#888;" data-kaz="Оқушы анасы" data-rus="Мама ученицы">Мама ученицы</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-10"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p style="color:#444;font-size:14px;line-height:1.7;margin-bottom:16px;" data-kaz="Ұлым Intellecto-дан кейін НИШ-қа түсті! Мұғалімдер нәтижеге бағытталған, бала кешкі сабақтарды күткен" data-rus="Сын поступил в НИШ после занятий в Intellecto! Педагоги нацелены на результат, ребёнок с удовольствием шёл на вечерние занятия">Сын поступил в НИШ после занятий в Intellecto! Педагоги нацелены на результат, ребёнок с удовольствием шёл на вечерние занятия</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;background:var(--indigo);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">А</div>
+          <div>
+            <div style="font-weight:800;font-size:14px;color:var(--indigo);" data-kaz="Ақбота Мұсаева" data-rus="Акбота Мусаева">Акбота Мусаева</div>
+            <div style="font-size:12px;color:#888;" data-kaz="Оқушы анасы" data-rus="Мама ученика">Мама ученика</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-10"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p style="color:#444;font-size:14px;line-height:1.7;margin-bottom:16px;" data-kaz="Ағылшын тілі сабақтары тамаша! Балам 3 айда нәтиже көрсете бастады. Мұғалім Дана — кәсіпқой!" data-rus="Занятия по английскому просто отличные! Ребёнок начал показывать результаты уже через 3 месяца. Педагог Дана — профессионал!">Занятия по английскому просто отличные! Ребёнок начал показывать результаты уже через 3 месяца. Педагог Дана — профессионал!</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;background:#2e0f82;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">Е</div>
+          <div>
+            <div style="font-weight:800;font-size:14px;color:var(--indigo);" data-kaz="Елена Воронова" data-rus="Елена Воронова">Елена Воронова</div>
+            <div style="font-size:12px;color:#888;" data-kaz="Оқушы анасы" data-rus="Мама ученика">Мама ученика</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-10"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p style="color:#444;font-size:14px;line-height:1.7;margin-bottom:16px;" data-kaz="2 балам Intellecto-да оқиды — математика мен ағылшын тілі. Жеңілдік жасады, икемді кесте. Ұсынамын!" data-rus="Двое детей занимаются в Intellecto — математика и английский. Сделали скидку, гибкое расписание. Рекомендую всем!">Двое детей занимаются в Intellecto — математика и английский. Сделали скидку, гибкое расписание. Рекомендую всем!</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;background:var(--indigo);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">Н</div>
+          <div>
+            <div style="font-weight:800;font-size:14px;color:var(--indigo);" data-kaz="Нұргүл Байжанова" data-rus="Нургуль Байжанова">Нургуль Байжанова</div>
+            <div style="font-size:12px;color:#888;" data-kaz="2 оқушының анасы" data-rus="Мама двух учеников">Мама двух учеников</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-10"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p style="color:#444;font-size:14px;line-height:1.7;margin-bottom:16px;" data-kaz="Мектеп алды дайындыққа апардым. Қызым мектепке толық дайын болып барды. Мұғалімдер тамаша!" data-rus="Водила на предшкольную подготовку. Дочь пошла в школу полностью готовой. Педагоги замечательные, подход к каждому ребёнку особенный!">Водила на предшкольную подготовку. Дочь пошла в школу полностью готовой. Педагоги замечательные, подход к каждому ребёнку особенный!</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;background:#2e0f82;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">З</div>
+          <div>
+            <div style="font-weight:800;font-size:14px;color:var(--indigo);" data-kaz="Зарина Ержанова" data-rus="Зарина Ержанова">Зарина Ержанова</div>
+            <div style="font-size:12px;color:#888;" data-kaz="Оқушы анасы" data-rus="Мама ученицы">Мама ученицы</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-10"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p style="color:#444;font-size:14px;line-height:1.7;margin-bottom:16px;" data-kaz="Баламыз орыс тілінен 5-ке аударылды. Бұрын 3 болатын. Intellecto-ның арқасында!" data-rus="Наш ребёнок исправил тройку по русскому на пятёрку всего за один семестр. Это заслуга педагогов Intellecto!">Наш ребёнок исправил тройку по русскому на пятёрку всего за один семестр. Это заслуга педагогов Intellecto!</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;background:var(--indigo);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">Д</div>
+          <div>
+            <div style="font-weight:800;font-size:14px;color:var(--indigo);" data-kaz="Диас Қалиев" data-rus="Диас Калиев">Диас Калиев</div>
+            <div style="font-size:12px;color:#888;" data-kaz="Оқушы әкесі" data-rus="Папа ученика">Папа ученика</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + MAP -->
+<section id="contact" class="py-20" style="background:#f8f7ff;">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <div class="pill" data-kaz="Байланыс" data-rus="Контакты">Контакты</div>
+      <h2 class="section-title" data-kaz="Бізге келіңіз" data-rus="Приходите к нам">Приходите к нам</h2>
+      <p class="section-subtitle" data-kaz="Сізді кез келген уақытта қуанышпен қарсы аламыз" data-rus="Будем рады видеть вас в любое время">Будем рады видеть вас в любое время</p>
+    </div>
+    <div class="flex flex-col lg:flex-row gap-10">
+      <!-- Info -->
+      <div style="flex:1;">
+        <div style="background:#fff;border-radius:22px;padding:32px;box-shadow:0 4px 20px rgba(32,10,94,.07);">
+          <div style="display:flex;flex-direction:column;gap:22px;">
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="background:var(--indigo);border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="20" height="20" fill="none" stroke="#FFE566" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:14px;color:var(--indigo);margin-bottom:4px;" data-kaz="Мекенжай" data-rus="Адрес">Адрес</div>
+                <div style="color:#555;font-size:14px;line-height:1.5;" data-kaz="Ақтау қаласы, 16 ықшамауданы, 84-үй" data-rus="г. Актау, 16 микрорайон, дом 84">г. Актау, 16 микрорайон, дом 84</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="background:var(--indigo);border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="20" height="20" fill="none" stroke="#FFE566" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:14px;color:var(--indigo);margin-bottom:4px;" data-kaz="Жұмыс уақыты" data-rus="Режим работы">Режим работы</div>
+                <div style="color:#555;font-size:14px;line-height:1.5;" data-kaz="Дс – Жс: 09:00 – 19:00 (Үзіліссіз)" data-rus="Пн – Вс: 09:00 – 19:00 (Без перерыва)">Пн – Вс: 09:00 – 19:00 (Без перерыва)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="background:var(--indigo);border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="20" height="20" fill="none" stroke="#FFE566" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 01.09 4.07 2 2 0 012.06 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:14px;color:var(--indigo);margin-bottom:4px;" data-kaz="Телефон" data-rus="Телефон">Телефон</div>
+                <a href="tel:+77778889999" style="color:#555;font-size:14px;text-decoration:none;">+7 777 888 99 99</a>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="background:#25D366;border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.1 1.51 5.833L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.37l-.36-.213-3.721.976.993-3.632-.233-.374A9.818 9.818 0 012.182 12c0-5.417 4.401-9.818 9.818-9.818 5.418 0 9.818 4.401 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:14px;color:var(--indigo);margin-bottom:4px;">WhatsApp</div>
+                <a href="https://wa.me/+77755184955" target="_blank" style="color:#25D366;font-size:14px;font-weight:700;text-decoration:none;" data-kaz="WhatsApp арқылы жазу" data-rus="Написать нам">Написать нам</a>
+              </div>
+            </div>
+            <!-- Instagram -->
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-radius:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:14px;color:var(--indigo);margin-bottom:4px;">Instagram</div>
+                <span style="color:#555;font-size:14px;">@intellecto_aktau</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px;">
+            <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" style="width:100%;text-align:center;display:block;font-size:15px;" data-kaz="Тегін консультация алу" data-rus="Получить бесплатную консультацию">Получить бесплатную консультацию</a>
+          </div>
+        </div>
+      </div>
+      <!-- Map -->
+      <div style="flex:1.3;" class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2758.843520623477!2d51.19541007648!3d43.64730997109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41f4e36e58c5f177%3A0x46a4e08e01fef7b5!2z0KDQsNC50L7QvSDQuNC6LiAxNiwg0JzQuNC60YDQvtGA0LDQudC-0L0gMTYsINCQ0LrRgtCw0YMsINCc0LDQvdCz0LjRgdGC0LDRg9GB0LrQsNGPINC-0LHQu9Cw0YHRgtGM!5e0!3m2!1sru!2skz!4v1717000000000!5m2!1sru!2skz"
+          width="100%"
+          height="400"
+          style="border:0;border-radius:20px;width:100%;height:400px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-bg py-12">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div style="background:var(--butter);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;">
+            <span style="color:var(--indigo);font-weight:900;font-size:16px;">I</span>
+          </div>
+          <span style="color:#fff;font-weight:900;font-size:20px;">Intellecto</span>
+        </div>
+        <p style="color:rgba(255,255,255,.6);font-size:13px;max-width:300px;line-height:1.6;" data-kaz="Ақтаудың үздік білім орталығы. Балаңыздың болашағына инвестиция жасаңыз!" data-rus="Лучший образовательный центр в Актау. Инвестируйте в будущее вашего ребёнка!">Лучший образовательный центр в Актау. Инвестируйте в будущее вашего ребёнка!</p>
+      </div>
+      <div style="text-align:center;">
+        <p style="color:rgba(255,255,255,.5);font-size:13px;" data-kaz="г. Ақтау, 16 ықшамауданы, 84-үй" data-rus="г. Актау, 16 микрорайон, дом 84">г. Актау, 16 микрорайон, дом 84</p>
+        <p style="color:rgba(255,255,255,.5);font-size:13px;margin-top:4px;" data-kaz="Дс–Жс: 09:00–19:00" data-rus="Пн–Вс: 09:00–19:00">Пн–Вс: 09:00–19:00</p>
+      </div>
+      <div>
+        <a href="https://wa.me/+77755184955" target="_blank" class="cta-btn" data-kaz="WhatsApp жазу" data-rus="WhatsApp">WhatsApp</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:20px;text-align:center;">
+      <p style="color:rgba(255,255,255,.3);font-size:12px;">© 2025 Intellecto. <span data-kaz="Барлық құқықтар қорғалған." data-rus="Все права защищены.">Все права защищены.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ========= PRICING DATA =========
+  var prices = [
+    [35000, 30000, 27000],
+    [50000, 45000, 42000],
+    [35000, 30000, 27000],
+    [25000, 20000, 17000],
+    [30000, 25000, 22000],
+    [70000, 65000, 60000]
+  ];
+
+  var currentChild = 0;
+
+  function formatPrice(n) {
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function setChildTab(idx, btn) {
+    currentChild = idx;
+    document.querySelectorAll('.child-tab').forEach(function(t) { t.classList.remove('active'); });
+    btn.classList.add('active');
+    updatePrices();
+  }
+
+  function updatePrices() {
+    for (var i = 0; i < 6; i++) {
+      var el = document.getElementById('price-' + i);
+      if (el) {
+        el.innerHTML = formatPrice(prices[i][currentChild]) + ' <span>KZT / ' + (currentLang === 'kaz' ? 'ай' : 'ай') + '</span>';
+      }
+    }
+  }
+
+  // ========= LANGUAGE =========
+  var currentLang = 'kaz';
+
+  function setLang(lang) {
+    currentLang = lang;
+
+    // Update lang buttons
+    var kazBtns = [document.getElementById('kazBtn'), document.getElementById('kazBtnM')];
+    var rusBtns = [document.getElementById('rusBtn'), document.getElementById('rusBtnM')];
+
+    kazBtns.forEach(function(b) { if(b) b.classList.toggle('active', lang === 'kaz'); });
+    rusBtns.forEach(function(b) { if(b) b.classList.toggle('active', lang === 'rus'); });
+
+    // Update all data-kaz / data-rus elements
+    document.querySelectorAll('[data-kaz][data-rus]').forEach(function(el) {
+      var val = lang === 'kaz' ? el.getAttribute('data-kaz') : el.getAttribute('data-rus');
+      if (val !== null) el.textContent = val;
+    });
+
+    // Update child tab inner spans
+    document.querySelectorAll('.child-tab span[data-kaz][data-rus]').forEach(function(el) {
+      el.textContent = lang === 'kaz' ? el.getAttribute('data-kaz') : el.getAttribute('data-rus');
+    });
+
+    // Re-render prices with correct month label
+    updatePrices();
+  }
+
+  // ========= MOBILE MENU =========
+  function toggleMenu() {
+    var menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+  }
+
+  // Init
+  setLang('kaz');
+</script>
+
+</body>
+</html>
+
+
